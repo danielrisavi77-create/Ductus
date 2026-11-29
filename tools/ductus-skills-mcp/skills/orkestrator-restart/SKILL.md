@@ -45,6 +45,6 @@ Ručno, istim redoslijedom: (1) nađi `claude.exe` čiji CommandLine sadrži ID 
 - Ako Daniel arhivira ili zatvori stavku u appu, veza puca (`Remote Control disconnected ... code 4090`). Reci mu da staru, nespojenu stavku arhivira, a ne onu koja radi.
 - `/resume` iz mobilnog appa ne radi (samo u terminalu); zato ovaj skill pokreće resume na računalu.
 - Ne koristi `Get-Content -Tail` nad transkriptom od 300+ MB u dugim pipelineovima: presporo, DC izgubi output. Za kraj datoteke koristi `read_file` s negativnim offsetom.
-- Na LJMIVR9 zadani DC shell je cmd: složene PowerShell naredbe s navodnicima i pipeovima piši u .ps1 datoteku pa pokreni s `-File`.
+- Na <RACUNALO-ORKESTRATORA> zadani DC shell je cmd: složene PowerShell naredbe s navodnicima i pipeovima piši u .ps1 datoteku pa pokreni s `-File`.
 - Watchdog s automatskim pokretanjem (Task Scheduler) blokira sigurnosna provjera kao trajnu promjenu; ne pokušavaj ga zaobići, to Daniel pokreće sam.
 - `taskkill /T` na orkestratoru gasi i sve njegove podprocese (nadzor, podagente). Nakon restarta Danielu reci da orkestratoru napiše "Pokreni nadzor" ako treba.

@@ -45,7 +45,7 @@ def test_no_private_identifiers_in_skills():
     for p in server.SKILLS_DIR.glob("*/SKILL.md"):
         text = p.read_text(encoding="utf-8")
         assert not uuid.search(text), p.parent.name
-        for bad in ("claude.ai/code/session_", "C:\\Users\\", "DESKTOP-"):
+        for bad in ("claude.ai/code/session_", "C:\\Users\\", "DESKTOP-", "LAPTOP-", "LJMIVR9", "4ESPOSP"):
             assert bad not in text, (p.parent.name, bad)
 
 
