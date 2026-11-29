@@ -41,11 +41,16 @@ def test_unknown_skill():
 
 def test_no_private_identifiers_in_skills():
     # The repo is public: machine and session identifiers are replaced with placeholders.
+    # Patterns only: the test itself must not contain any real identifier or fragment of one.
     uuid = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+    # Windows-style generated machine names (and their short forms): 7-8 uppercase
+    # letters and digits, containing both.
+    machine = re.compile(r"\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{7,8}\b")
     for p in server.SKILLS_DIR.glob("*/SKILL.md"):
         text = p.read_text(encoding="utf-8")
         assert not uuid.search(text), p.parent.name
-        for bad in ("claude.ai/code/session_", "C:\\Users\\", "DESKTOP-", "LAPTOP-", "LJMIVR9", "4ESPOSP"):
+        assert not machine.search(text), (p.parent.name, "machine name")
+        for bad in ("claude.ai/code/session_", "C:\\Users\\", "DESKTOP-", "LAPTOP-"):
             assert bad not in text, (p.parent.name, bad)
 
 
