@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ductus-skills": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["tools/ductus-skills-mcp/server.py"]
+    }
+  }
+}
