@@ -13,4 +13,4 @@ reason = "picomatch 2.3.2 (via micromatch 4.0.8) and 4.0.7 (via tinyglobby and f
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 ignoreUntil = 2027-01-03
-reason = "minimatch 10.2.6 (@typescript-eslint/typescript-estree) and 3.1.5 (eslint and its plugins), dev-only, the same tree as GHSA-g3hv-75wg-m249. Fixed only in 11.0.8, a major jump that typescript-estree (^10.2.2) does not accept; 3.1.5 is the last 3.x. The patterns come from our own lint config, never user input, and minimatch stays out of the production tree (DEV_ONLY_PACKAGES). Owner decision: Daniel 6. 12. 2026, Ductus#2064. Re-check by ignoreUntil."
+reason = "minimatch 10.2.6 (@typescript-eslint/typescript-estree), dev-only; the advisory covers 7.4.0 to 11.0.7, so the 3.1.5 copy under eslint is not affected. Fixed only in 11.0.8, a major jump that typescript-estree (^10.2.2) does not accept. The patterns come from our own lint config, never user input, and minimatch stays out of the production tree (DEV_ONLY_PACKAGES). Owner decision: Daniel 6. 12. 2026, Ductus#2064. Re-check by ignoreUntil."
