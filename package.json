@@ -105,7 +105,8 @@
   },
   "pnpm": {
     "overrides": {
-      "next>postcss": "^8.5.28"
+      "next>postcss": "^8.5.28",
+      "cross-spawn": "^7.1.1"
     }
   }
 }
