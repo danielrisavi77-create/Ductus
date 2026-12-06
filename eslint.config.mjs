@@ -184,16 +184,17 @@ function isDeepEditor(path) {
 // letter or host (file:///srv/x) and throws; that URL is read as POSIX reads
 // it, an absolute path, so it is placed on both platforms: leading slashes
 // collapse to one (POSIX, not a UNC share) on the repository's drive. Encoded
-// slashes, a drive letter after the slashes and other failures still throw and
-// stay unplaceable.
+// slashes, a drive letter after the slashes ("D:" or the legacy "D|", also
+// percent-encoded, checked on the decoded path) and other failures still throw
+// and stay unplaceable.
 function urlPath(url) {
   try {
     return fileURLToPath(url);
   } catch (error) {
-    const driveless = url.host === "" && !/^\/[a-z]:/iu.test(url.pathname) && !/%(?:2f|5c)/iu.test(url.pathname);
+    const driveless = url.host === "" && !/^\/[a-z][:|]/iu.test(url.pathname) && !/%(?:2f|5c)/iu.test(url.pathname);
     if (process.platform !== "win32" || !driveless) throw error;
     const posix = `/${fileURLToPath(url, { windows: false }).replace(/^\/+/u, "")}`;
-    if (/^\/[a-z]:/iu.test(posix)) throw error;
+    if (/^\/[a-z][:|]/iu.test(posix)) throw error;
     return resolve(REPO_ROOT, posix);
   }
 }

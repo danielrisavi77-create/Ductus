@@ -44,6 +44,11 @@ const DEEP = [
   fileUrl.replace(/^file:\/\/\/[a-z]:/iu, "file://"),
   // The same with leading slashes doubled: POSIX collapses them, so not a UNC share.
   fileUrl.replace(/^file:\/\/\/(?:[a-z]:\/)?/iu, "file:////"),
+  // A legacy pipe drive after doubled slashes, plain and percent-encoded: a
+  // drive only on Windows; on POSIX it is the path /D|/..., outside the repository.
+  ...(process.platform === "win32"
+    ? [fileUrl.replace(/^file:\/\/\/(?:[a-z]:\/)?/iu, "file:////D|/"), fileUrl.replace(/^file:\/\/\/(?:[a-z]:\/)?/iu, "file:///D%7C/")]
+    : []),
   // K4 tab, CR, LF and C0 or space at the ends
   "../editor/sche\tma", "../edi\rtor/schema", "../editor/schema\n", "\t../editor/schema", "@/editor/sch\tema", " ../editor/schema",
   "\u0000../editor/schema", "@/editor/schema ",
