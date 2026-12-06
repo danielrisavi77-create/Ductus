@@ -417,3 +417,19 @@ test("DAN-1009: on the real lockfile picomatch is installed, but only for the de
   assert.ok(!productionPackages(rootLock).has("picomatch"), "production tree has no picomatch");
   assert.ok(!productionPackages(rootLock).has("micromatch") && !productionPackages(rootLock).has("tinyglobby"));
 });
+
+// Owner decision 6. 12. 2026 (Ductus#2064): GHSA-c859-jr93-m5j4 (minimatch, fixed only in 11.0.8) is waived for the dev tree only.
+const MINIMATCH_2_ID = "GHSA-c859-jr93-m5j4";
+
+test("Owner 6. 12.: the second minimatch advisory is allowed, dated within the window, and dropping or delaying it fails", () => {
+  assert.ok(ALLOWED_IDS.includes(MINIMATCH_2_ID));
+  assert.ok(DEV_ONLY_PACKAGES.includes("minimatch"));
+  const item = parseIgnoredVulns(read("osv-scanner.toml")).find((candidate) => candidate.id === `"${MINIMATCH_2_ID}"`);
+  assert.ok(item, "osv-scanner.toml lists the second minimatch advisory");
+  assert.equal(item.ignoreUntil, "2027-01-03");
+  assert.match(item.reason, /minimatch/);
+  const others = ALLOWED_IDS.filter((id) => id !== MINIMATCH_2_ID);
+  assert.throws(() => checkIgnoredVulns(others.map((id) => entry(id)).join("\n")), new RegExp(`missing ${MINIMATCH_2_ID}`));
+  const late = ALLOWED_IDS.map((id) => entry(id, id === MINIMATCH_2_ID ? { ignoreUntil: "2027-01-04" } : {})).join("\n");
+  assert.throws(() => checkIgnoredVulns(late), new RegExp(`${MINIMATCH_2_ID}: ignoreUntil 2027-01-04 is outside`));
+});
