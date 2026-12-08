@@ -49,6 +49,15 @@ const DEEP = [
   ...(process.platform === "win32"
     ? [fileUrl.replace(/^file:\/\/\/(?:[a-z]:\/)?/iu, "file:////D|/"), fileUrl.replace(/^file:\/\/\/(?:[a-z]:\/)?/iu, "file:///D%7C/")]
     : []),
+  // A percent-encoded drive letter with encoded backslashes (Windows only): never
+  // read as a driveless POSIX path.
+  ...(process.platform === "win32"
+    ? [
+        fileUrl
+          .replace(/^file:\/\/\/([a-z]):/iu, (_, drive: string) => `file:///%${drive.toUpperCase().charCodeAt(0).toString(16)}:`)
+          .replace("/src/editor/", "/src%5Ceditor%5C"),
+      ]
+    : []),
   // K4 tab, CR, LF and C0 or space at the ends
   "../editor/sche\tma", "../edi\rtor/schema", "../editor/schema\n", "\t../editor/schema", "@/editor/sch\tema", " ../editor/schema",
   "\u0000../editor/schema", "@/editor/schema ",
@@ -77,6 +86,8 @@ const ALLOWED = [
   "../editors/x", "../editorial/x", "./editor/schema", "react", "@tiptap/pm/model", "node:fs", "fs",
   // An absolute file URL outside the repository, also on Windows, where it has no drive letter.
   "file:///srv/app/node_modules/x",
+  // An editor-looking path outside the repository, as a driveless file URL and as a bare URL path.
+  "file:///nowhere/src/editor/schema#x", "///nowhere/src/editor/schema",
 ];
 
 const FORMS = [
