@@ -180,13 +180,31 @@ function isDeepEditor(path) {
   const [top, pkg, ...rest] = repoNames(resolve(path.replace(/\\/gu, "/")));
   return top === "src" && pkg === "editor" && rest.length > 0 && !(rest.length === 1 && /^index(?:\.[cm]?[jt]sx?)?$/u.test(rest[0]));
 }
+// A file URL as a path. Windows reads no path from a file URL without a drive
+// letter or host (file:///srv/x) and throws; that URL is read as POSIX reads
+// it, an absolute path, so it is placed on both platforms: leading slashes
+// collapse to one (POSIX, not a UNC share) on the repository's drive. Encoded
+// slashes, a drive letter after the slashes ("D:" or the legacy "D|", also
+// percent-encoded, checked on the decoded path) and other failures still throw
+// and stay unplaceable.
+function urlPath(url) {
+  try {
+    return fileURLToPath(url);
+  } catch (error) {
+    const driveless = url.host === "" && !/^\/[a-z][:|]/iu.test(url.pathname) && !/%(?:2f|5c)/iu.test(url.pathname);
+    if (process.platform !== "win32" || !driveless) throw error;
+    const posix = `/${fileURLToPath(url, { windows: false }).replace(/^\/+/u, "")}`;
+    if (/^\/[a-z][:|]/iu.test(posix)) throw error;
+    return resolve(REPO_ROOT, posix);
+  }
+}
 // From directory dir: as a URL (ESM, bundlers: tab, CR and LF removed,
 // percent-decoded, query and hash cut) and as a file path (require,
 // TypeScript), with either slash. Throws when the URL reading fails.
 const readings = (dir, text) => [
   resolve(dir, text),
   resolve(dir, text.replace(/\\/g, "/")),
-  fileURLToPath(new URL(text, pathToFileURL(`${dir}/`))),
+  urlPath(new URL(text, pathToFileURL(`${dir}/`))),
 ];
 const PACKAGE_RE = /^(?:@[\w.-]+\/)?[\w.-]+(?:\/[\w.@+-]+)*$/u;
 // The bases a bare name is read from: the repository root, the file's
@@ -211,9 +229,9 @@ function reachesEditor(text, dir) {
     if (url) {
       if (url.protocol !== "file:") return url.protocol !== "node:";
       // file:../x has no "//" and is read against the importing file.
-      if (dir) return isDeepEditor(fileURLToPath(new URL(text, pathToFileURL(`${dir}/`))));
+      if (dir) return isDeepEditor(urlPath(new URL(text, pathToFileURL(`${dir}/`))));
       if (new URL(text, "file:///a/b/").href !== new URL(text, "file:///c/d/").href) return true;
-      return isDeepEditor(fileURLToPath(url));
+      return isDeepEditor(urlPath(url));
     }
     let paths;
     if (/^@[\\/]/u.test(text)) {
