@@ -134,7 +134,7 @@ Svaki redak vrijedi za sve oblike i složenice istog korijena (npr. kopirao, pre
 | Ne koristiti nikad | Engleski ekvivalenti (D-90 t.3) | Koristiti umjesto toga |
 | --- | --- | --- |
 | sumnjivo, rizik, anomalija, upozorenje o studentu | suspicious, suspected, doubt, risk (i low-risk, riskless), anomaly, warning about the student | (ništa; činjenice se prikazuju bez oznake) |
-| AI postotak (i udio AI-ja, ljudski udio, postotak ljudskosti, broj ili % uz AI, ljudsko, podrijetlo ili izvor bez naziva vrste podrijetla iz pravila 1, npr. „podrijetlo 82 %”; AI-detected, flagged as AI), vjerojatnost (i vjerojatno), autentičnost, autenticitet, napisao AI | AI percentage, AI share, human share, humanness, probability, probably, likelihood, authenticity, written by AI | iz AI pomoćnika (model, vrijeme) |
+| AI postotak (i udio AI-ja, ljudski udio, postotak ljudskosti, broj ili % uz AI, ljudsko, podrijetlo ili izvor bez naziva vrste podrijetla iz pravila 1, npr. „podrijetlo 82 %”; AI-detected, flagged as AI), vjerojatnost (i vjerojatno), autentičnost, autenticitet, napisao AI | AI percentage, AI share, human share, humanness, probability, probably, likelihood, authenticity, written by AI | iz AI pomoćnika (model, vrijeme); iznimka (D-330), samo u nastavnikovu prikazu rada: apsolutni broj odsječaka i znakova po načinu unosa, uključujući unos iz Asistenta, s klikom na odsječke, i postotak po načinu unosa osim uz Asistenta, svaki uz oznaku osnovice i dijela i apsolutne brojke |
 | verificirano autorstvo, dokaz autorstva | verified authorship, proof of authorship | zapis je cjelovit i neizmijenjen od primitka |
 | kopirano, prepisano; tuđi tekst, tuđe riječi, nije vlastiti / njegov / njezin (samo kao fraza; sama riječ „tuđi” nije zabranjena) | copied, copying, copy-paste, someone else's text, not their own | zalijepljeno (izvor nije opažen) |
 | nestali podaci, skriveno, sakriveno, prikriveno | vanished data, hidden, concealed | praznina u zapisu |
@@ -160,7 +160,7 @@ Dopuštene radnje (ne krše Rječnik):
 - „Tipkano u Ducturi · N %”, „Umetnuto iz pomoćnika · N %”, „Podudara se s odgovorom pomoćnika · N %”, „Uvezeno iz datoteke · N %”, „Zalijepljeno, podrijetlo poznato / nepoznato · N %” i „% nepoznato podrijetlo” samo kao zatvoreni popis vrsta podrijetla u „Podrijetlu teksta” i sažetku, uz natpise iz pravila 1 i 2 (P-1);
 - „u skladu / za pregled / prekoračeno” samo uz prag koji je upisao fakultet i natpis iz pravila 12 (P-1);
 - „Ritam unosa” samo u genealogiji odsječka, uz natpis iz pravila 4 (P-1);
-- „Napisano u Ducturi” samo kao oznaka mjesta unosa, uz uvjete iz D-127 (stalno objašnjenje „Ductus ne zna tko je tipkao”) (povijesni naziv oznake „Tipkano u Ducturi”);
+- „Napisano u Ducturi” samo kao oznaka mjesta unosa, uz uvjete iz D-127 (stalno objašnjenje „Ductus ne zna tko je tipkao”, bez zbroja i udjela); u nastavnikovu prikazu rada udio pisanja u Ducturi samo uz oznaku osnovice i dijela, apsolutne brojke i klik na odsječke (D-330);
 - „Izjava o autorstvu” samo kao naziv obrasca koji propisuje fakultet, uz oznaku „izjavljeno” (D-129, D-44);
 - „otvoreno mjesto za izvor” za oznaku u tekstu koju je student ostavio; ne miješa se s „prazninom u zapisu” (D-137).
 
@@ -244,7 +244,7 @@ Ovo je srž onoga što fakultet kupuje. Svaka brojka ima jedinicu, nazivnik i me
 | Sesije | Niz promjena bez prekida duljeg od praga P-01 (zadano 30 minuta) | Broj sesija i popis s datumima |
 | Aktivno vrijeme uređivanja | Zbroj trajanja sesija | Sati i minute, uz stalni tekst: "vrijeme uređivanja nije mjera truda ni vremena razmišljanja" |
 | Verzije | Verzije na kraju sesija, poslane na pregled i predane | Vremenska crta |
-| Lijepljenja | Svako lijepljenje veće od praga P-02 (zadano 200 znakova) kao zaseban događaj; manja se samo broje | Popis: vrijeme (zaokruženo na odsječak) i veličina, uz oznaku "izvor nije opažen". Bez zbroja i bez udjela u radu |
+| Lijepljenja | Svako lijepljenje veće od praga P-02 (zadano 200 znakova) kao zaseban događaj; manja se samo broje | Popis: vrijeme (zaokruženo na odsječak) i veličina, uz oznaku "izvor nije opažen". Uz popis nastavnik vidi postotak natipkanog teksta i najveći umetak, kao na javnoj stranici. Studentova strana se ne mijenja (bez zbroja i udjela, D-127); nastavnikov prikaz postotaka slijedi D-330. Zabrana zbroja i udjela u radu ukinuta odlukom vlasnika 4. 12. 2026. (izvor: Ductus#2071, komentar 7656099543) |
 | Uvozi | Uvoz datoteke, uključujući ponovni uvoz nakon uređivanja izvan Ductusa | Naziv, vrsta, veličina, vrijeme |
 | AI pomoćnik | Svako prenošenje teksta iz AI pomoćnika u rad | Popis: vrijeme, pružatelj i model, svrha (D-42), veličina i preneseni tekst; u radu se može označiti mjesto na koje je tekst prenesen. Razgovori su vidljivi nastavniku tek kao prilog izjavi pri slanju verzije ili predaji [ODLUČENO D-41] |
 | Zahtjevi za doradu | Zahtjevi nastavnika ili mentora i njihovo stanje | Popis sa stanjem; oznaka "promijenjeno nakon prihvaćanja" (D-45) |
@@ -256,11 +256,11 @@ Ovo je srž onoga što fakultet kupuje. Svaka brojka ima jedinicu, nazivnik i me
 | Napomene studenta | Studentovo objašnjenje uz evidenciju | Tekst |
 | Stanje zapisa | Je li zapis cjelovit i neizmijenjen od primitka | "Zapis je cjelovit" ili "Zapis ima praznine (vidi popis)" |
 
-**Karta podrijetla [ODLUČENO D-57]:** isti događaji mogu se uključiti kao oznake u tekstu rada, na mjestu gdje su nastali; tekst napisan u Ductusu ostaje neoznačen, bez zbroja i udjela (D-127 to mijenja: oznaka mjesta „Napisano u Ducturi” dopuštena je kao izbor prikaza mentora uz uvjete iz D-127). Lijepljenje teksta kopiranog unutar Ductusa i podudaranje s odgovorom AI pomoćnika označavaju se poznatim podrijetlom (D-58).
+**Karta podrijetla [ODLUČENO D-57]:** isti događaji mogu se uključiti kao oznake u tekstu rada, na mjestu gdje su nastali; tekst napisan u Ductusu ostaje neoznačen, bez zbroja i udjela (D-127 to mijenja: oznaka mjesta „Napisano u Ducturi” dopuštena je kao izbor prikaza mentora uz uvjete iz D-127; u nastavnikovu prikazu rada D-330 dopušta postotak po načinu unosa, svaki uz oznaku osnovice i dijela, apsolutne brojke i klik na odsječke, a uz Asistenta samo apsolutne brojke). Lijepljenje teksta kopiranog unutar Ductusa i podudaranje s odgovorom AI pomoćnika označavaju se poznatim podrijetlom (D-58).
 
 **Vrsta dokaza [ODLUČENO D-44]:** svaka stavka nosi oznaku *opaženo* (nastalo u Ductusu), *uvezeno* (iz datoteke) ili *izjavljeno* (navod studenta, npr. oznaka lijepljenja ili vanjski AI razgovor).
 
-**Zabranjeno u sažetku:** brzina tipkanja, "neuobičajeni obrasci", usporedba s drugim studentima, rangiranje, bilo kakva ocjena ili boja koja sugerira procjenu studenta, te svaki prikaz koji dijeli tekst rada po podrijetlu uz zajednički nazivnik (to je postotak ljudskosti pod drugim imenom, C-6).
+**Zabranjeno u sažetku:** brzina tipkanja, "neuobičajeni obrasci", usporedba s drugim studentima, rangiranje, bilo kakva ocjena ili boja koja sugerira procjenu studenta, te svaki prikaz koji dijeli tekst rada po podrijetlu uz zajednički nazivnik (to je postotak ljudskosti pod drugim imenom, C-6). Iznimka je samo nastavnikov prikaz rada po D-330: postotak po načinu unosa smije stajati uz oznaku osnovice i dijela, apsolutne brojke i klik na odsječke, nikad uz Asistenta, bez poretka, praga i boje procjene.
 
 ---
 
