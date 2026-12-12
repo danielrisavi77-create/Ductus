@@ -225,7 +225,7 @@ Ovo je srž onoga što fakultet kupuje. Svaka brojka ima jedinicu, nazivnik i me
 | Sesije | Niz promjena bez prekida duljeg od praga P-01 (zadano 30 minuta) | Broj sesija i popis s datumima |
 | Aktivno vrijeme uređivanja | Zbroj trajanja sesija | Sati i minute, uz stalni tekst: "vrijeme uređivanja nije mjera truda ni vremena razmišljanja" |
 | Verzije | Verzije na kraju sesija, poslane na pregled i predane | Vremenska crta |
-| Lijepljenja | Svako lijepljenje veće od praga P-02 (zadano 200 znakova) kao zaseban događaj; manja se samo broje | Popis: vrijeme (zaokruženo na odsječak) i veličina, uz oznaku "izvor nije opažen". Bez zbroja i bez udjela u radu |
+| Lijepljenja | Svako lijepljenje veće od praga P-02 (zadano 200 znakova) kao zaseban događaj; manja se samo broje | Popis: vrijeme (zaokruženo na odsječak) i veličina, uz oznaku "izvor nije opažen". Uz popis nastavnik vidi postotak natipkanog teksta i najveći umetak, kao na javnoj stranici; isti prikaz vidi student (pravilo 5). Zabrana zbroja i udjela u radu ukinuta odlukom vlasnika 4. 12. 2026. (izvor: Ductus#2071, komentar 7656099543) |
 | Uvozi | Uvoz datoteke, uključujući ponovni uvoz nakon uređivanja izvan Ductusa | Naziv, vrsta, veličina, vrijeme |
 | AI pomoćnik | Svako prenošenje teksta iz AI pomoćnika u rad | Popis: vrijeme, pružatelj i model, svrha (D-42), veličina i preneseni tekst; u radu se može označiti mjesto na koje je tekst prenesen. Razgovori su vidljivi nastavniku tek kao prilog izjavi pri slanju verzije ili predaji [ODLUČENO D-41] |
 | Zahtjevi za doradu | Zahtjevi nastavnika ili mentora i njihovo stanje | Popis sa stanjem; oznaka "promijenjeno nakon prihvaćanja" (D-45) |
