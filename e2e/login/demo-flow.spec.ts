@@ -24,7 +24,7 @@ import {
   loseNextCommitAnswer, replayFirstReceipt, stackCheckpoint, stackKeysOfDomain, stackReceiptKeys, tamperNextReceipt, verifyWithStackKeys,
 } from "./evidence-receipt";
 import {
-  appCookie, editorMounted, fillCodeDeadline, ROLE_HOME, SAVED_HERE, SESSION_COOKIE, sessionRow, signIn,
+  appCookie, editorMounted, fillCodeDeadline, localInputAt, ROLE_HOME, SAVED_HERE, SESSION_COOKIE, sessionRow, signIn,
   signOutHoweverHeld, signOutWithoutDialog,
 } from "./support";
 import { localAdminUrl } from "./local-db-url";
@@ -457,7 +457,7 @@ test("demo walk-through", async ({ browser, page, context }) => {
       return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}T${two(at.getHours())}:${two(at.getMinutes())}`;
     });
     await page.getByLabel(t.teacher.assignment.opensAt).fill(opened);
-    await page.getByLabel(t.teacher.assignment.dueAt).fill("2026-12-15T09:00");
+    await page.getByLabel(t.teacher.assignment.dueAt).fill(await localInputAt(page, 30 * 24 * 3_600_000));
     await page.getByLabel(t.teacher.assignment.instructions).fill("Napiši kratak izmišljeni rad o gradskim knjižnicama.");
     // Art. 8 lists and their source stay on the screen before anything is published.
     await expect(page.getByText(t.teacher.tools.source).first()).toBeVisible();
@@ -1190,7 +1190,7 @@ test("demo walk-through", async ({ browser, page, context }) => {
     const teacher = await (await browser.newContext()).newPage();
     try {
       await signIn(teacher, "/", "Demo nastavnik");
-      // DAN-332 PR 4 (#826): the teacher's list says the work was submitted, before the deadline (15. 12.).
+      // DAN-332 PR 4 (#826): the teacher's list says the work was submitted, before the deadline.
       await teacher.goto("/nastavnik");
       const k4Link = teacher.locator(`a[href="/nastavnik/rad/${encodeURIComponent(k4Document!)}"]`);
       await expect(teacher.getByRole("list", { name: t.teacherCourses.worksLabel }).getByRole("listitem").filter({ has: k4Link }))

@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import pg from "pg";
 
 import { messagesHr as t } from "../../src/lib/i18n/messages.hr";
-import { fillCodeDeadline, signIn } from "./support";
+import { fillCodeDeadline, localInputAt, signIn } from "./support";
 import { localAdminUrl } from "./local-db-url";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -40,7 +40,7 @@ test("teacher form keeps the committed request key for an equivalent range", asy
 
     await page.getByLabel(t.teacher.assignment.title).fill(title);
     await page.getByLabel(t.teacher.assignment.opensAt).fill("2026-11-02T09:00");
-    await page.getByLabel(t.teacher.assignment.dueAt).fill("2026-12-15T09:00");
+    await page.getByLabel(t.teacher.assignment.dueAt).fill(await localInputAt(page, 30 * 24 * 3_600_000));
     await page.getByLabel(t.teacher.assignment.wordMin).fill("1200");
     await page.getByLabel(t.teacher.assignment.wordMax).fill("2500");
     const preview = page.getByRole("main").getByRole("complementary");
