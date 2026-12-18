@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import pg from "pg";
 
 import { messagesHr } from "../../src/lib/i18n/messages.hr";
-import { fillCodeDeadline, signIn } from "./support";
+import { fillCodeDeadline, localInputAt, signIn } from "./support";
 import { localAdminUrl } from "./local-db-url";
 import { APP_ORIGIN } from "./origin";
 
@@ -196,7 +196,7 @@ async function publishAssignment(page: Page, title: string): Promise<void> {
   const a = messagesHr.teacher.assignment;
   await page.getByLabel(a.title).fill(title);
   await page.getByLabel(a.opensAt).fill("2026-11-02T09:00");
-  await page.getByLabel(a.dueAt).fill("2026-12-15T09:00");
+  await page.getByLabel(a.dueAt).fill(await localInputAt(page, 30 * 24 * 3_600_000));
   await page.getByRole("button", { name: a.publish }).click();
   await expect(page.getByRole("status").filter({ hasText: a.publishedNotice })).toBeVisible();
 }
