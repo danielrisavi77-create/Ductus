@@ -44,6 +44,12 @@ test("settings set no global subagent model that would override the profiles", (
   assert.equal(settings.env?.CLAUDE_CODE_SUBAGENT_MODEL, undefined);
 });
 
+test("the short names opus and sonnet are pinned to the versions the owner decided (21 Dec 2026)", () => {
+  const settings = JSON.parse(fs.readFileSync(path.join(repo, ".claude", "settings.json"), "utf8"));
+  assert.equal(settings.env?.ANTHROPIC_DEFAULT_OPUS_MODEL, "claude-opus-5-6");
+  assert.equal(settings.env?.ANTHROPIC_DEFAULT_SONNET_MODEL, "claude-sonnet-5-6");
+});
+
 test("every agent profile has the model the owner decided", () => {
   const all = profiles();
   assert.deepEqual(Object.keys(all).sort(), Object.keys(EXPECTED).sort(), "a new profile needs a decided model here");
