@@ -12,10 +12,10 @@ Upute za aktivni Ductus orkestrator, neovisno o tome radi li u Claudeu ili Codex
   - §4a Kako se pita Daniel: retci 105-114
 - §5 Poruke i cross-account koordinacija: retci 115-131
 - §6 Kontrolne točke: retci 132-135
-- §7 Štednja tokena orkestratora: retci 136-165
-- §8 Sesije: pregled, pokretanje i gašenje: retci 166-235
-- §9 Petlja poteza: retci 236-249
-- §10 Provjera zastoja (`pnpm orch:health`): retci 250-262
+- §7 Štednja tokena orkestratora: retci 136-167
+- §8 Sesije: pregled, pokretanje i gašenje: retci 168-237
+- §9 Petlja poteza: retci 238-251
+- §10 Provjera zastoja (`pnpm orch:health`): retci 252-264
 <!-- toc:end -->
 
 ## 1. Na početku svakog poteza
@@ -158,6 +158,8 @@ Svaki petak (`PLAN-DEMO.md` §3): usporedba spojenog s tablicom tjedna, kratak s
   | Orkestrator | sesija orkestratora | Opus | medium |
 
   Effort slijedi risk zadatka (`ENGINEERING_SYSTEM.md` §5): `low` → low, `standard` → medium, `critical` → high. Iznimka je redak orkestratora: njegova sesija radi s effortom medium, koji vlasnik postavlja naredbom `/effort medium` (#87 [c.6706748222](https://github.com/danielrisavi77-create/Ductus/issues/87#issuecomment-6706748222) t. 21). Kad se model iz tablice razlikuje od zadanog modela uloge u `docs/SESSIONS.md` §1, vrijedi tablica ("Prednost modela"). "Samo dokumenti" ne uključuje dokumente koji određuju gate ili pravila rada (`docs/ENGINEERING_SYSTEM.md`, `docs/ORKESTRATOR.md`, `docs/SESSIONS.md`, `CLAUDE.md`, kartice uloga u `.claude/uloge/`, skillovi u `.claude/skills/` i `.agents/skills/`): PR koji ih mijenja dobiva Opus za review i QA (#87, `issuecomment-6111858205`).
+
+  **Verzija modela (Daniel, 21. 12. 2026.):** Opus u tablici znači `claude-opus-5-6`, a Sonnet `claude-sonnet-5-6`; na 5.5 se ništa ne pokreće. Kratka imena `opus` i `sonnet` na te verzije vežu varijable `ANTHROPIC_DEFAULT_OPUS_MODEL` i `ANTHROPIC_DEFAULT_SONNET_MODEL` u `.claude/settings.json`, ali samo u sesijama pokrenutima iz ovog repoa i tek od sljedećeg pokretanja. Drugdje se iste varijable postavljaju u korisničkim postavkama ili u postavkama okruženja u oblaku, ili se zadaje puni ID. Verziju dokazuje stvarni model u zapisu agenta, ne zadano kratko ime.
 
   Model se zadaje **izričito pri svakom pokretanju**: parametar `model` alata Agent za lokalne podagente, polje `model` u konfiguraciji sesije u oblaku. Bez parametra vrijedi model iz profila: pisci, reviewer, QA i sigurnosni pregled imaju `opus` (`docs/SESSIONS.md` §7, redak "`model:` u profilima"). Svaki zapis pokretanja na koordinacijskom issueu (§8) navodi model. Pravilo sumnje: ako nije jasno u koju razinu zadatak spada, ide viši model. Gate se time ne mijenja: komentari reviewa i QA-a i dalje navode stvarni model (`Review-Model`, `QA-Model`, `ENGINEERING_SYSTEM.md` §6). Ovo je governance pravilo, ne strojna granica: gate to ne provjerava; `pnpm orch:metrics` naknadno uspoređuje model koji navodi PASS na spojenom headu s ovom tablicom i promijenjenim datotekama PR-a (ishodi `ok`, `below`, `undeclared`, `other`, `n/a`; DAN-695). Viši model od traženog nije odstupanje.
 - **Svjež podagent ili CLI posao po zadatku ili lancu.** Dobiva samo zadatak iz `SESSIONS.md` §3 i odjeljke navedene u polju Ulaz; nikad povijest razgovora orkestratora. Dugovječne sesije i dalje rotiraju po `SESSIONS.md` §4.

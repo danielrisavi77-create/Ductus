@@ -27,6 +27,7 @@ Ako se izvori ne slažu, sačuvaj nesklad kao otvoren, provjeri odgovarajući ka
 - Svaka nova tablica ima RLS i retke u pgTAP matrici pristupa.
 - Nikad ne koristi stvarne studentske radove ni osobne podatke u testovima i fixtureima.
 - Tajne nikad u repou. Migracije se ne primjenjuju na produkciju iz agenta.
+- Opus je Opus 5.6 (`claude-opus-5-6`), a Sonnet je Sonnet 5.6 (`claude-sonnet-5-6`), u svim repozitorijima, na laptopu i u oblaku. Nijedna sesija ni agent ne pokreće se na verziji 5.5 (Daniel, 21. 12. 2026.). Kad kratko ime vodi na stariju verziju, zadaj puni ID; postupak je u `docs/ORKESTRATOR.md` §7.
 - `git add <putanje>`, nikad `git add -A`. Konvencionalni prefiksi: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
 
 ## Vanjski botovi i preuzimanje posla
