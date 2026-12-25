@@ -4,7 +4,7 @@ import { changedPaths, isNewTestExempt, lowReviewExempt, ownerCommandPaths, owne
 
 const RISK_VALUES = new Set(["low", "standard", "critical"]);
 const AGENT_RE =
-  /^(claude|codex|chatgpt|grok):[A-Za-z0-9_-]+:(orchestrator|platforma|backend|frontend|reviewer|qa|bug-hunter|product-ux|short)$/;
+  /^(claude|codex|chatgpt|grok|muse):[A-Za-z0-9_-]+:(orchestrator|platforma|backend|frontend|reviewer|qa|bug-hunter|product-ux|short)$/;
 const SHA_RE = /^[0-9a-f]{40}$/i;
 const LISTED_ASSOCIATIONS = new Set(["MEMBER", "COLLABORATOR"]);
 
@@ -17,6 +17,7 @@ export const APP_RUNTIMES = new Map([
   ["claude", new Set(["claude"])],
   ["chatgpt-codex-connector", new Set(["chatgpt", "codex"])],
   ["grok-by-xai", new Set(["grok"])],
+  ["muse", new Set(["muse"])],
 ]);
 
 // Provider identities are trusted only after their actual GitHub App slug is
@@ -134,12 +135,15 @@ export function commentTime(item) {
 // used (D-162); the owner can already override the gate, so this adds no
 // authority. A Codex review run from the owner's Codex CLI is the same path
 // with `Review-Channel: codex-cli` and counts as the Codex App (D-193). A
-// comment naming both channels is ambiguous and counts as neither.
+// comment naming both channels is ambiguous and counts as neither. A Muse
+// review (Hana) is posted through the owner's account the same way, with
+// `Review-Channel: muse`, and counts as the Muse provider (D-333).
 const CLI_CHANNELS = new Map([
   ["grok-cli", { app: "grok-by-xai", note: "Grok CLI review (D-162, owner account)." }],
   ["codex-cli", { app: "chatgpt-codex-connector", note: "Codex CLI review (D-193, owner account)." }],
+  ["muse", { app: "muse", note: "Muse review (D-333, owner account)." }],
 ]);
-const CLI_LINE_RE = /^Review-Channel:[ \t]*(grok-cli|codex-cli)$/i;
+const CLI_LINE_RE = /^Review-Channel:[ \t]*(grok-cli|codex-cli|muse)$/i;
 
 function cliChannel(item, ownerLogin) {
   if (
