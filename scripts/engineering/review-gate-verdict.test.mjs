@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 
 import fc from "fast-check";
 
-import { evaluateGate, field } from "./review-gate-core.mjs";
+import { evaluateGate, field } from "./review-gate-with-qa.fixture.mjs";
 
 const head = "a".repeat(40);
 const olderHead = "b".repeat(40);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate } from "./review-gate-core.mjs";
+import { evaluateGate } from "./review-gate-with-qa.fixture.mjs";
 
 // #129: a comment's time is the time of its last edit. An edit does not move
 // `created_at`, so a comment created inside the quota window and rewritten

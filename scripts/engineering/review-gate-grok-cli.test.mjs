@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate } from "./review-gate-core.mjs";
+import { evaluateGate } from "./review-gate-with-qa.fixture.mjs";
 
 // D-162: a Grok review run from the owner's CLI counts as the Grok provider,
 // but only with the owner's `Review-Channel: grok-cli` line.

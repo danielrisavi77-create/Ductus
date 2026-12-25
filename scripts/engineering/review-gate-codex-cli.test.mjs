@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate } from "./review-gate-core.mjs";
+import { evaluateGate } from "./review-gate-with-qa.fixture.mjs";
 
 // D-193 (#87 c.6543705860, plan #1010): a Codex review or QA run from the
 // owner's Codex CLI counts as the Codex App, but only from the owner's account

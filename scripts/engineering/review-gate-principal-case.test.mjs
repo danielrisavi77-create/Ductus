@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate } from "./review-gate-core.mjs";
+import { evaluateGate } from "./review-gate-with-qa.fixture.mjs";
 
 // #130: a slot names one principal whatever its letter case, so `claude:B` is
 // `claude:b`. Each row would otherwise let the author or the passing reviewer

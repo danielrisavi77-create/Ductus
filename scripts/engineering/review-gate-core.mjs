@@ -576,6 +576,14 @@ function reviewExemption({ risk, sameRepository, lowDocsOnly, qaExempt, testsAdd
   return null;
 }
 
+/**
+ * D-332: whether a critical PR waits for a QA PASS beside the review. The owner
+ * dropped it on 25 Dec 2026. The rules on which QA PASS counts stay and are
+ * tested with `true` (review-gate-with-qa.fixture.mjs), because a voluntary QA
+ * is still read and a QA FAIL or BLOCK still holds the gate.
+ */
+export const CRITICAL_QA_REQUIRED = false;
+
 function evaluateGateCore({
   body,
   headSha,
@@ -597,6 +605,7 @@ function evaluateGateCore({
   testsAddedOnly = false,
   lowDocsOnly = false,
   sameRepository = false,
+  criticalQaRequired = CRITICAL_QA_REQUIRED,
 }) {
   const authorAgent = field(body, "Agent");
   const authorRuntime = declaredRuntime(authorAgent);
@@ -815,9 +824,17 @@ function evaluateGateCore({
             : "Independent Codex review and QA pair valid on exact current head.",
         };
       }
+      if (criticalQaRequired) {
+        return {
+          state: "pending",
+          description: "Critical PR: waiting for separately authenticated QA PASS.",
+        };
+      }
+      // D-332: no `qaPass` here, so Merge authorization still asks for the
+      // owner's command (D-196).
       return {
-        state: "pending",
-        description: "Critical PR: waiting for separately authenticated QA PASS.",
+        state: "success",
+        description: `Independently authenticated review is valid for current head (critical, QA not required, D-332).${carriedNote(passingReviews, headSha)}`,
       };
     }
   }
@@ -1372,7 +1389,7 @@ export function evaluateMergeAuthorization({
 // F-010, F-027: the gate judges only a head in this repository.
 const OUTSIDE_HEAD = "PR head is not in this repository; the owner adopts it into a branch here (F-010).";
 
-export function evaluatePullRequest({ pr, files, comments, historyComments, prReviews, quotaReviews, reviewComments, ownerLogin, carriedHeads }) {
+export function evaluatePullRequest({ pr, files, comments, historyComments, prReviews, quotaReviews, reviewComments, ownerLogin, carriedHeads, criticalQaRequired }) {
   // A fork, a deleted fork or an unreadable repository name fails closed before
   // any verdict, override, command or D-189 exemption is read.
   if (!sameRepositoryHead(pr)) {
@@ -1416,6 +1433,7 @@ export function evaluatePullRequest({ pr, files, comments, historyComments, prRe
     testsAddedOnly,
     lowDocsOnly: lowReviewExempt(paths),
     sameRepository,
+    criticalQaRequired,
   });
   return {
     metadata,

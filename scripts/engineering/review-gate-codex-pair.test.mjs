@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateGate, evaluatePullRequest } from "./review-gate-core.mjs";
+import { evaluateGate, evaluatePullRequest } from "./review-gate-with-qa.fixture.mjs";
 
 // Plan #537: only synthetic identities, dates and heads.
 const H = "a".repeat(40);

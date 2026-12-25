@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { MAX_MERGE_STEPS, evaluateGate } from "./review-gate-core.mjs";
+import { MAX_MERGE_STEPS, evaluateGate } from "./review-gate-with-qa.fixture.mjs";
 import { carriedHeads as walkCarriedHeads, createApi } from "./review-gate-api.mjs";
 
 const head = "1234567890abcdef1234567890abcdef12345678";

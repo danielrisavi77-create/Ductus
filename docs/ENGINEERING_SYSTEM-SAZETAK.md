@@ -20,9 +20,9 @@ Sažetak nije izvor pravila. U sukobu vrijedi `docs/ENGINEERING_SYSTEM.md`; uz s
 - `low`: CI, dependency review ako vrijedi, jedan neovisni review ili Owner Override; bez reviewa samo dokumenti iz §5 (D-189).
 - `standard`/`critical` sa samo novim testovima iz §5: bez reviewa i QA-a, samo za granu ovog repoa.
 - `standard`: CI, dependency review, neovisni reviewer na aktualnom headu; QA po procjeni Orkestratora (§5).
-- `critical`: svi standard gateovi, zaseban QA PASS na aktualnom headu, sintetički staging prolaz kad vrijedi `BACKEND.md` §6 t. 12 i pravila rada iz §14 (§5).
-- `critical` PR koji mijenja samo testove ili samo dokumente ne traži QA; review ostaje. Mješoviti nije izuzet; `*.md` u testnim mapama je oboje (§5).
-- `critical` PASS: različiti Appovi; iznimke (§6): kvota, D-139, Codex par na aktualnom headu (D-158).
+- `critical`: svi standard gateovi (QA nije uvjet, D-332), sintetički staging prolaz kad vrijedi `BACKEND.md` §6 t. 12 i pravila rada iz §14 (§5).
+- `critical` PR koji mijenja samo testove ili samo dokumente i dalje traži review (§5).
+- `critical` QA PASS, kad je QA zatražen: različiti Appovi; iznimke (§6): kvota, D-139, Codex par na aktualnom headu (D-158).
 - `main`: PR obvezan, squash, obvezni statusi, otvoreni razgovori blokiraju (§10).
 
 ## Metadata i verdikti
@@ -48,7 +48,7 @@ Sažetak nije izvor pravila. U sukobu vrijedi `docs/ENGINEERING_SYSTEM.md`; uz s
 - Najviše oko 400 redaka koda, veći uz obrazloženje; za `critical` i oko 300 produkcijskog, veći se dijeli ili ga vlasnik izuzme (§14).
 - QA FAIL samo za kvar koda; za PR sučelja i neobrazloženi izgled (D-183). Nalaz ima "Dohvatljivo kroz"; manji nosi "blokira" ili "ne blokira" i u produkcijskom kodu zatvara se novim headom prije spajanja (§14).
 - Najviše dva kruga za svaki risk; drugi FAIL iste klase zaustavlja ispravke. Izuzeće od gatea je popis dozvoljenog (§14, D-190).
-- U gateu najviše tri PR-a bez preklapanja (D-161); review i QA kreću odmah, za `critical` istodobno, i s QA-om Codex ili Grok (D-155). QA ne čita review prije verdikta (§13, §15).
+- U gateu najviše tri PR-a bez preklapanja (D-161); review i QA (kad je zatražen, D-332) kreću odmah, za `critical` istodobno, i s QA-om Codex ili Grok (D-155). QA ne čita review prije verdikta (§13, §15).
 
 ## Kad stati i pitati vlasnika
 

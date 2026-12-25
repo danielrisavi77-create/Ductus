@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate, evaluatePullRequest } from "./review-gate-core.mjs";
+import { evaluateGate, evaluatePullRequest } from "./review-gate-with-qa.fixture.mjs";
 import { changedPaths, qaExemption } from "./protected-paths.mjs";
 
 const head = "a".repeat(40);

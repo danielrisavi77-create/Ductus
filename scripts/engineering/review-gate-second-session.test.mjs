@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate, evaluatePullRequest, sinceBaseChange } from "./review-gate-core.mjs";
+import { evaluateGate, evaluatePullRequest, sinceBaseChange } from "./review-gate-with-qa.fixture.mjs";
 
 // D-139 (issue #87, comment 6241681114): a critical QA PASS may come from a
 // second Claude session when the reviewer is Claude too, but only with a
