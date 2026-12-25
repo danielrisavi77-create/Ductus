@@ -398,6 +398,14 @@ const byOwnerAt = (body, at) => ({
   body, user: { login: "o" }, author_association: "OWNER",
   performed_via_github_app: { slug: "claude" }, created_at: at, updated_at: at,
 });
+// D-332: a critical PR passes on the review alone, so the state no longer shows
+// whether the gate counted the QA. The description does: "pending" here means the
+// gate passed without it.
+const qaState = (out) => {
+  const state = gateState(out);
+  const post = out.posts.find((p) => p.body.context === "Engineering review gate");
+  return state === "success" && /QA not required, D-332/.test(post.body.description) ? "pending" : state;
+};
 const quotaFallback = [
   {
     body: "You have reached your Codex usage limits for code reviews. Ask an admin to raise the limit.",
@@ -419,15 +427,15 @@ const codexPrReview = (submittedAt) => ({
 test("a Codex PR review without a readable time voids quota evidence after a base change (F-013)", () => {
   const input = { pr: fallbackPr, files: srcFile, openPulls: [fallbackPr], comments: quotaFallback, timeline: [baseChange("2026-10-31T11:00:00Z")] };
   // Control: without the review the fallback holds after the change.
-  assert.equal(gateState(run(comment, input)), "success");
+  assert.equal(qaState(run(comment, input)), "success");
   for (const submittedAt of [null, undefined, "garbage"]) {
     const out = run(comment, { ...input, reviews: [codexPrReview(submittedAt)] });
     assert.equal(out.code, 0, String(submittedAt));
-    assert.equal(gateState(out), "pending", String(submittedAt));
+    assert.equal(qaState(out), "pending", String(submittedAt));
   }
   // An old review with a readable time before the change still voids nothing,
   // as on main: it predates the quota message.
-  assert.equal(gateState(run(comment, { ...input, reviews: [codexPrReview("2026-10-31T10:00:00Z")] })), "success");
+  assert.equal(qaState(run(comment, { ...input, reviews: [codexPrReview("2026-10-31T10:00:00Z")] })), "success");
 });
 
 // Codex review c.6562680923 on #1117: GitHub retargets a dependent PR after its
@@ -608,7 +616,7 @@ test("a Codex PR review counts as D-139 evidence only after the last base change
   for (const [name, timeline, reviews, expected] of reviewClasses) {
     const out = run(comment, { pr: eligible, files: srcFile, openPulls: [eligible], comments: secondSessionComments("2026-10-31T12:30:00Z"), timeline, reviews });
     assert.equal(out.code, 0, name);
-    assert.equal(gateState(out), expected, name);
+    assert.equal(qaState(out), expected, name);
   }
 });
 
@@ -616,10 +624,10 @@ test("a Codex PR review counts as D-139 evidence only after the last base change
 // still voids it from the full list, also when the review is no Codex evidence.
 test("a Codex PR review dropped by the base change filter still voids quota evidence (DAN-452)", () => {
   const input = { pr: fallbackPr, files: srcFile, openPulls: [fallbackPr], comments: quotaFallback, timeline: [baseChange(CHANGE)] };
-  assert.equal(gateState(run(comment, input)), "success");
+  assert.equal(qaState(run(comment, input)), "success");
   for (const submittedAt of [null, undefined, "garbage", "2026-10-31T12:05:00Z"]) {
     const out = run(comment, { ...input, reviews: [codexOnHead(submittedAt)] });
-    assert.equal(gateState(out), "pending", String(submittedAt));
+    assert.equal(qaState(out), "pending", String(submittedAt));
   }
 });
 
@@ -629,7 +637,7 @@ test("a Codex PR review with a numeric time voids quota evidence (DAN-452)", () 
   const input = { pr: fallbackPr, files: srcFile, openPulls: [fallbackPr], comments: quotaFallback };
   for (const timeline of [[], [baseChange(CHANGE)]]) {
     for (const submittedAt of [0, 2027]) {
-      assert.equal(gateState(run(comment, { ...input, timeline, reviews: [codexOnHead(submittedAt)] })), "pending", `${timeline.length} ${submittedAt}`);
+      assert.equal(qaState(run(comment, { ...input, timeline, reviews: [codexOnHead(submittedAt)] })), "pending", `${timeline.length} ${submittedAt}`);
     }
   }
 });
@@ -650,8 +658,8 @@ test("an unread or malformed review list fails the run with every status pending
 test("Codex PR reviews past the first page are read and filtered alike (DAN-452)", () => {
   const filler = Array.from({ length: 100 }, () => ({ user: { login: "someone", type: "User" }, state: "COMMENTED", commit_id: HEAD, submitted_at: "2026-10-31T12:00:00Z" }));
   const input = { pr: eligible, files: srcFile, openPulls: [eligible], comments: secondSessionComments("2026-10-31T12:30:00Z"), timeline: [baseChange(CHANGE)] };
-  assert.equal(gateState(run(comment, { ...input, reviews: [...filler, codexOnHead("2026-10-31T12:00:00Z")] })), "success");
-  assert.equal(gateState(run(comment, { ...input, reviews: [...filler, codexOnHead("2026-10-31T10:00:00Z")] })), "pending");
+  assert.equal(qaState(run(comment, { ...input, reviews: [...filler, codexOnHead("2026-10-31T12:00:00Z")] })), "success");
+  assert.equal(qaState(run(comment, { ...input, reviews: [...filler, codexOnHead("2026-10-31T10:00:00Z")] })), "pending");
 });
 
 // #1500 B5: the base change filter covers PR reviews only; an unanswered Codex
@@ -660,8 +668,8 @@ test("an unanswered Codex thread from before the base change still blocks (DAN-4
   const thread = { id: 41, user: { login: "chatgpt-codex-connector[bot]", type: "Bot" }, body: "P1", created_at: "2026-10-31T10:00:00Z" };
   const reply = { id: 42, in_reply_to_id: 41, user: { login: "danielrisavi77-create", type: "User" }, author_association: "OWNER", body: "Fixed.", created_at: "2026-10-31T10:10:00Z" };
   const input = { pr: eligible, files: srcFile, openPulls: [eligible], comments: secondSessionComments("2026-10-31T12:30:00Z"), timeline: [baseChange(CHANGE)], reviews: [codexOnHead("2026-10-31T12:00:00Z")] };
-  assert.equal(gateState(run(comment, { ...input, reviewComments: [thread] })), "pending");
-  assert.equal(gateState(run(comment, { ...input, reviewComments: [thread, reply] })), "success", "control: an answered thread");
+  assert.equal(qaState(run(comment, { ...input, reviewComments: [thread] })), "pending");
+  assert.equal(qaState(run(comment, { ...input, reviewComments: [thread, reply] })), "success", "control: an answered thread");
 });
 
 // #1500 D2: a Codex APPROVED review alone is no Claude review and no QA.

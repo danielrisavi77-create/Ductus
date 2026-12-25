@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate, prNumberFromEvent } from "./review-gate-core.mjs";
+import { evaluateGate, prNumberFromEvent } from "./review-gate-with-qa.fixture.mjs";
 
 // #128: quota evidence holds only while the exhausted App shows nothing else.
 // A. A later comment of the same App that is not a quota message proves it

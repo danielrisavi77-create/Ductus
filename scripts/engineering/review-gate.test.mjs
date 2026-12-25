@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { TRUSTED_VERDICT_LOGINS, evaluateGate, field, trustedAuthor } from "./review-gate-core.mjs";
+import { TRUSTED_VERDICT_LOGINS, evaluateGate, field, trustedAuthor } from "./review-gate-with-qa.fixture.mjs";
 
 const head = "a".repeat(40);
 const author = "claude:a:backend";

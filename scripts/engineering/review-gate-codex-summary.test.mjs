@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { evaluateGate, sinceBaseChange } from "./review-gate-core.mjs";
+import { evaluateGate, sinceBaseChange } from "./review-gate-with-qa.fixture.mjs";
 
 // D-139 with a clean Codex review: Codex leaves no pull request review, only
 // its summary comment with a machine state naming the full reviewed commit

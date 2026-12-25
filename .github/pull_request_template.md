@@ -51,7 +51,7 @@ Review-Head: <sha>
 Review-Verdict: PASS
 ```
 
-Za `critical` PR, osim izuzeća iz ENGINEERING_SYSTEM §5, zaseban QA kreće istodobno s reviewerom na istom headu i dodaje **zaseban komentar čija je prva neprazna linija `QA-Agent:`**. QA ne čita review prije vlastitog verdikta:
+QA nije uvjet za spajanje (D-332). Kad je zatražen za `critical` PR, kreće istodobno s reviewerom na istom headu i dodaje **zaseban komentar čija je prva neprazna linija `QA-Agent:`**. QA ne čita review prije vlastitog verdikta:
 
 ```
 QA-Agent: <runtime>:<slot>:qa
